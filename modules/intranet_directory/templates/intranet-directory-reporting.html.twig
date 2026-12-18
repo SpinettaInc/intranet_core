@@ -1,0 +1,31 @@
+{#
+/**
+ * @file
+ * Default theme implementation for the reporting lines on a user profile.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the wrapper.
+ * - managers: The people this person reports to, each with name and url.
+ * - reports: The people who report to this person, each with name and url.
+ *
+ * @ingroup themeable
+ */
+#}
+<div{{ attributes.addClass('intranet-reporting') }}>
+  {% if managers %}
+    <h2 class="intranet-reporting__title">{{ 'Reports to'|t }}</h2>
+    <ul>
+      {% for person in managers %}
+        <li><a href="{{ person.url }}">{{ person.name }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if reports %}
+    <h2 class="intranet-reporting__title">{{ 'Direct reports'|t }}</h2>
+    <ul>
+      {% for person in reports %}
+        <li><a href="{{ person.url }}">{{ person.name }}</a></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>

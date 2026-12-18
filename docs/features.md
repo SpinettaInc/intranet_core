@@ -66,21 +66,34 @@ Existing Drupal modules are used wherever they already do the job.
 - The positions of a unit and who holds them, on the unit's page (built)
 - A person's positions on their profile (built)
 - Twig templates for all three, with no styling imposed (built)
-- Searchable people directory with filters by unit and location
+- People directory at /people with a search by name and a filter by unit,
+  including the units below it (built)
+- "Reports to" and "direct reports" on the profile (built)
 - Profile fields: photo, phone, pronouns, about, skills, working hours
-- "Reports to" and "direct reports" on the profile
+  (configuration, belongs in the starter recipe)
 - Locations (offices and sites), separate from the reporting structure
 
-### intranet_access, submodule
+### intranet_access, submodule (partly built)
 
-- Restrict content to an audience, starting with nodes
-- Enforcement in listings, search results, files, feeds and JSON:API
+- Content (nodes) with an audience is limited to that audience, its author
+  and people with a bypass permission (built)
+- Enforced on pages and in anything that uses access-checked queries:
+  Views, search results, feeds and JSON:API (built)
+- Follows changes in the organization without saving the content again
+  (built)
+- Files are protected when they are in the private file system (core
+  behaviour, documented)
+- Other entity types: media, comments
 - Data classification labels that are enforced, not just shown
 
-### intranet_import, submodule
+### intranet_import, submodule (built)
 
-- Import units, positions and assignments from CSV
-- Repeatable imports matched on the external ID
+- Import units, positions and assignments from CSV, in the browser or with
+  Drush, with a check-only mode
+- Repeatable imports matched on the external ID; assignments matched on
+  person, position and start date
+- Rows are validated like the forms validate them; a bad row is reported
+  with its line number and skipped
 
 ## Separate projects
 
@@ -94,58 +107,68 @@ Existing Drupal modules are used wherever they already do the job.
 - Block accounts and end assignments when someone leaves
 - Option to allow sign in through SSO only
 
-**intranet_security**
-- Require sign in for the whole site, with exceptions for SSO and webhooks
-- Private files only
-- Glue and sensible defaults for TFA, password policy and automatic logout
-- Session limits
-- A security checklist on the status report
+**intranet_security** (built)
+- Require sign in for the whole site, with paths that stay open for SSO and
+  webhooks (built)
+- Session limits (built)
+- A security checklist on the status report: private files, registration,
+  error display, and whether TFA, Password Policy and Automated Logout are
+  installed (built)
+- Glue and defaults for TFA, password policy and automatic logout
 
-**intranet_audit**
-- Record sign ins, role and permission changes, exports and views of
-  restricted content
-- Send the log to an external system so site admins cannot edit it
-- Retention period
+**intranet_audit** (built)
+- Record sign ins, account, role and permission changes, and views of
+  content with an audience; an API for other modules to record exports
+  (built)
+- A copy of every record in the site log, so it can be sent to an external
+  system that site admins cannot edit (built)
+- Retention period (built)
 
 ### Communication
 
-**intranet_news**
-- News with audience targeting
-- Pinned and featured items, scheduled publishing, expiry
-- Emergency alerts: a site wide banner for a unit, a location or everyone
+**intranet_news** (built)
+- News with audience targeting, enforced through intranet_access (built)
+- Pinned and featured items, scheduled publishing, expiry (built)
+- Emergency alerts: a site wide banner for a unit, a role, a person or
+  everyone, with dismissal for all but emergencies (built)
+- Alerts by location
 
-**intranet_acknowledgements** (must read)
-- Ask an audience to confirm they have read something
-- Works on any entity type
-- The list of people is fixed per revision, so the record stays true
-- Ask again when the content changes
-- Due dates, reminders, a report per unit, export
+**intranet_acknowledgements** (must read, built)
+- Ask an audience to confirm they have read something (built)
+- Works on any entity type; a "Must read" tab on nodes (built)
+- The list of people is fixed when the request is made (built)
+- Ask again when the content changes, as an action (built)
+- Due dates, one reminder, a report with a unit filter, CSV export (built)
 
-**intranet_notifications**
+**intranet_notifications** (built)
 - Notifications in the site, by email, or as a daily or weekly digest
-- Each person chooses what they receive, with categories they cannot turn off
-- Channel plugins; Teams and Slack as a submodule
-- Sent in batches so a message to everyone does not time out
+  (built)
+- Each person chooses what they receive, with categories they cannot turn
+  off (built)
+- Channel plugins (built); Teams and Slack as a submodule
+- Sent in batches so a message to everyone does not time out (built)
 
-**intranet_social**
-- Reactions, comments, bookmarks and mentions
-- Recognition (kudos)
+**intranet_social** (built)
+- Reactions, bookmarks and mentions (built); comments are Drupal core
+- Recognition (kudos) (built)
 
 ### Content
 
-**intranet_knowledge**
-- Knowledge base with an owner and a review date on every page
-- "Needs review" list and reminders to owners
-- Handover of pages when an owner leaves
+**intranet_knowledge** (built)
+- An owner and a review date on any content type (built)
+- "Needs review" list and reminders to owners (built)
+- Handover of pages when an owner leaves (built)
 
-**intranet_documents**
-- Folders and documents built on core Media
-- Versions, and search inside files
+**intranet_documents** (built)
+- Folders and documents built on core Media (built)
+- Versions (built, as core Media revisions); search inside files
 - Links to files held in SharePoint, OneDrive, Google Drive, Dropbox or Box
+  (built, as plain links; no sign in to those systems)
+- Access per folder
 
-**intranet_events**
-- Events with registration, capacity and a waiting list
-- Calendar view and calendar file export
+**intranet_events** (built)
+- Events with registration, capacity and a waiting list (built)
+- Calendar view and calendar file export (built)
 
 **intranet_search**
 - One search across content, people and documents
@@ -162,8 +185,8 @@ Existing Drupal modules are used wherever they already do the job.
 ### Later
 
 - intranet_home: personal start page with quick links and widgets
-- intranet_booking: rooms and equipment with conflict checks
-- intranet_onboarding: checklists by position or unit
+- intranet_booking: rooms and equipment with conflict checks (built)
+- intranet_onboarding: checklists by position or unit (built)
 - intranet_lms: assign Drupal LMS courses by audience, progress on the profile
 - intranet_m365 and intranet_google: calendars, files and profile photos
 - intranet_analytics: reach of news, must read completion, search terms

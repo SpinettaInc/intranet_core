@@ -1,0 +1,4 @@
+import intranet organization:
+  title: 'Import the organization from CSV files'
+  description: 'Creates and changes units, positions and assignments in bulk.'
+  restrict access: true

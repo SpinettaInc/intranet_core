@@ -4,3 +4,4 @@ services:
     autoconfigure: true
 
   Drupal\intranet_directory\PositionListBuilder: ~
+  Drupal\intranet_directory\ReportingLines: ~

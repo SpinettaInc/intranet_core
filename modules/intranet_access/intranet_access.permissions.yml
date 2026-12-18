@@ -1,0 +1,4 @@
+bypass intranet audience restrictions:
+  title: 'View content whatever its audience'
+  description: 'Content is otherwise limited to its audience and its author.'
+  restrict access: true

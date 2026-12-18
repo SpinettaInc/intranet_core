@@ -19,6 +19,7 @@ use Drupal\intranet_core\OrganizationCalendar;
 use Drupal\intranet_core\OrganizationManagerInterface;
 use Drupal\intranet_core\OrganizationTranslation;
 use Drupal\intranet_directory\PositionListBuilder;
+use Drupal\intranet_directory\ReportingLines;
 use Drupal\user\UserInterface;
 
 /**
@@ -37,6 +38,7 @@ final class IntranetDirectoryHooks {
     private readonly PositionListBuilder $positionListBuilder,
     private readonly AccountInterface $currentUser,
     private readonly OrganizationTranslation $translation,
+    private readonly ReportingLines $reportingLines,
   ) {}
 
   /**
@@ -72,6 +74,12 @@ final class IntranetDirectoryHooks {
       'intranet_directory_profile_positions' => [
         'variables' => ['title' => '', 'positions' => []],
       ],
+      'intranet_directory_reporting' => [
+        'variables' => ['managers' => [], 'reports' => []],
+      ],
+      'intranet_directory_people' => [
+        'variables' => ['form' => [], 'people' => [], 'searched' => FALSE, 'pager' => []],
+      ],
     ];
   }
 
@@ -84,6 +92,11 @@ final class IntranetDirectoryHooks {
       'label' => $this->t('Positions'),
       'description' => $this->t('The positions the person holds and the unit of each.'),
       'weight' => 0,
+    ];
+    $extra['user']['user']['display']['intranet_reporting'] = [
+      'label' => $this->t('Reporting lines'),
+      'description' => $this->t('Who the person reports to and who reports to them.'),
+      'weight' => 1,
     ];
     foreach (array_keys($this->bundleInfo->getBundleInfo('intranet_unit')) as $bundle) {
       $extra['intranet_unit'][$bundle]['display']['intranet_positions'] = [
@@ -138,6 +151,57 @@ final class IntranetDirectoryHooks {
       ];
     }
     $cacheability->applyTo($build);
+  }
+
+  /**
+   * Implements hook_ENTITY_TYPE_view() for users: the reporting lines.
+   */
+  #[Hook('user_view')]
+  public function userViewReporting(array &$build, UserInterface $user, EntityViewDisplayInterface $display): void {
+    if (!$display->getComponent('intranet_reporting')) {
+      return;
+    }
+    $cacheability = CacheableMetadata::createFromRenderArray($build)
+      ->addCacheContexts(['user.permissions'])
+      ->addCacheTags(['intranet_position_list', 'intranet_unit_list', 'intranet_assignment_list', 'user_list'])
+      ->addCacheableDependency($this->calendar->cacheability());
+    if ($this->currentUser->hasPermission('view intranet organization')) {
+      $uid = (int) $user->id();
+      $managers = $this->people($this->reportingLines->managers($uid), $cacheability);
+      $reports = $this->people($this->reportingLines->directReports($uid), $cacheability);
+      if ($managers !== [] || $reports !== []) {
+        $build['intranet_reporting'] = [
+          '#theme' => 'intranet_directory_reporting',
+          '#managers' => $managers,
+          '#reports' => $reports,
+        ];
+      }
+    }
+    $cacheability->applyTo($build);
+  }
+
+  /**
+   * Turns user IDs into names and links, for accounts the visitor may see.
+   *
+   * @param int[] $uids
+   *   The user IDs.
+   * @param \Drupal\Core\Cache\CacheableMetadata $cacheability
+   *   Collects what the result depends on.
+   *
+   * @return array<int, array{name: string, url: string}>
+   *   The people, ordered by name.
+   */
+  private function people(array $uids, CacheableMetadata $cacheability): array {
+    $people = [];
+    foreach ($this->entityTypeManager->getStorage('user')->loadMultiple($uids) as $account) {
+      $access = $account->access('view', $this->currentUser, TRUE);
+      $cacheability->addCacheableDependency($access);
+      if ($access->isAllowed()) {
+        $people[] = ['name' => (string) $account->getDisplayName(), 'url' => $account->toUrl()->toString()];
+      }
+    }
+    usort($people, static fn (array $a, array $b): int => strnatcasecmp($a['name'], $b['name']));
+    return $people;
   }
 
   /**

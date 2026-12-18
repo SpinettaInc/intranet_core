@@ -1,0 +1,6 @@
+intranet_import.form:
+  title: 'Import'
+  description: 'Import units, positions and assignments from CSV files.'
+  parent: intranet_core.admin
+  route_name: intranet_import.form
+  weight: 20

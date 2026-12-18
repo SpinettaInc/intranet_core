@@ -5,3 +5,11 @@ intranet_directory.chart:
     _title: 'Organization'
   requirements:
     _permission: 'view intranet organization'
+
+intranet_directory.people:
+  path: '/people'
+  defaults:
+    _controller: '\Drupal\intranet_directory\Controller\PeopleDirectoryController::page'
+    _title: 'People'
+  requirements:
+    _permission: 'access user profiles,view intranet organization'

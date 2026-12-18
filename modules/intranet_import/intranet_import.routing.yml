@@ -1,0 +1,7 @@
+intranet_import.form:
+  path: '/admin/intranet/import'
+  defaults:
+    _form: '\Drupal\intranet_import\Form\ImportForm'
+    _title: 'Import'
+  requirements:
+    _permission: 'import intranet organization'

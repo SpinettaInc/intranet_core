@@ -1,0 +1,46 @@
+<?php
+
+/**
+ * @file
+ * Install and uninstall functions for Intranet Access.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ */
+function intranet_access_schema(): array {
+  $schema['intranet_access_rule'] = [
+    'description' => 'Gives each audience rule in use a number that node grants can refer to.',
+    'fields' => [
+      'rid' => [
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'plugin' => [
+        'type' => 'varchar_ascii',
+        'length' => 128,
+        'not null' => TRUE,
+      ],
+      'target_id' => [
+        'type' => 'varchar_ascii',
+        'length' => 128,
+        'not null' => TRUE,
+        'default' => '',
+      ],
+      'descendants' => [
+        'type' => 'int',
+        'size' => 'tiny',
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+    ],
+    'primary key' => ['rid'],
+    'unique keys' => [
+      'rule' => ['plugin', 'target_id', 'descendants'],
+    ],
+  ];
+  return $schema;
+}

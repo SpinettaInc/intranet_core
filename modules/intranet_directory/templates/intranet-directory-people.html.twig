@@ -1,0 +1,46 @@
+{#
+/**
+ * @file
+ * Default theme implementation for the people directory.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the wrapper.
+ * - form: The search form.
+ * - people: The people on this page. Each one has:
+ *   - name: The display name.
+ *   - url: The address of the profile.
+ *   - positions: The positions the person holds now, each with title, unit
+ *     and acting.
+ * - searched: TRUE when a name or a unit was searched for.
+ * - pager: The pager.
+ *
+ * @ingroup themeable
+ */
+#}
+<div{{ attributes.addClass('intranet-people') }}>
+  {{ form }}
+  {% if people %}
+    <ul class="intranet-people__list">
+      {% for person in people %}
+        <li class="intranet-people__person">
+          <a href="{{ person.url }}">{{ person.name }}</a>
+          {% if person.positions %}
+            <ul class="intranet-people__positions">
+              {% for position in person.positions %}
+                <li>
+                  {{ position.title }}, {{ position.unit }}
+                  {%- if position.acting %} <span class="intranet-people__acting">{{ '(acting)'|t }}</span>{% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="intranet-people__empty">
+      {% if searched %}{{ 'Nobody matches the search.'|t }}{% else %}{{ 'There is nobody to show.'|t }}{% endif %}
+    </p>
+  {% endif %}
+  {{ pager }}
+</div>
