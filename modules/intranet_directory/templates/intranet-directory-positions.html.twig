@@ -1,0 +1,41 @@
+{#
+/**
+ * @file
+ * Default theme implementation for positions and the people who hold them.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the list.
+ * - label: What the list is, for example "Positions in Finance".
+ * - positions: The positions. Each one has:
+ *   - title: The job title.
+ *   - holders: The people who hold it now. Each one has:
+ *     - name: The person's display name.
+ *     - url: The address of their profile, when the visitor may see it.
+ *     - acting: TRUE when the person fills the position temporarily.
+ *
+ * @ingroup themeable
+ */
+#}
+<ul{{ attributes.addClass('intranet-positions').setAttribute('aria-label', label) }}>
+  {% for position in positions %}
+    <li class="intranet-positions__position">
+      <span class="intranet-positions__title">{{ position.title }}</span>
+      {% if position.holders %}
+        <ul class="intranet-positions__holders" aria-label="{{ 'Held by'|t }}">
+          {% for holder in position.holders %}
+            <li>
+              {%- if holder.url -%}
+                <a href="{{ holder.url }}">{{ holder.name }}</a>
+              {%- else -%}
+                {{ holder.name }}
+              {%- endif -%}
+              {% if holder.acting %} <span class="intranet-positions__acting">{{ '(acting)'|t }}</span>{% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <span class="intranet-positions__vacant">{{ '(vacant)'|t }}</span>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>

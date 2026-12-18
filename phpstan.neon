@@ -1,0 +1,13 @@
+parameters:
+  level: 6
+  fileExtensions:
+    - php
+    - module
+    - install
+  ignoreErrors:
+    # Render and form arrays have no useful value type.
+    - identifier: missingType.iterableValue
+    # new static() is how Drupal plugins are created.
+    - identifier: new.static
+    # Field and entity generics are not declared anywhere in Drupal core usage.
+    - identifier: missingType.generics

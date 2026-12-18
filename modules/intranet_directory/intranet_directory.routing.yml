@@ -1,0 +1,7 @@
+intranet_directory.chart:
+  path: '/organization'
+  defaults:
+    _controller: '\Drupal\intranet_directory\Controller\OrganizationChartController::chart'
+    _title: 'Organization'
+  requirements:
+    _permission: 'view intranet organization'

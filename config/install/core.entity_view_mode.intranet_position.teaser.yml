@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - intranet_core
+id: intranet_position.teaser
+label: Teaser
+description: 'A short form of a position, for lists and cards.'
+targetEntityType: intranet_position
+cache: true

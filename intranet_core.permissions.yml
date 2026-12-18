@@ -1,0 +1,11 @@
+administer intranet:
+  title: 'Administer Intranet'
+  description: 'Change Intranet settings and unit types.'
+  restrict access: true
+administer intranet organization:
+  title: 'Administer the organization'
+  description: 'Create, edit and delete organizational units, positions and assignments, including inactive ones. Whoever can assign people to positions decides who is in the audience of each unit.'
+  restrict access: true
+view intranet organization:
+  title: 'View the organization'
+  description: 'View active organizational units and positions, and who holds each position today.'

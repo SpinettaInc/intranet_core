@@ -1,0 +1,28 @@
+{#
+/**
+ * @file
+ * Default theme implementation for the positions shown on a user profile.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the wrapper.
+ * - title: The heading, "Positions".
+ * - positions: The positions the person holds now. Each one has:
+ *   - title: The job title.
+ *   - unit: The name of the unit.
+ *   - unit_url: The address of the unit's page.
+ *   - acting: TRUE when the person fills the position temporarily.
+ *
+ * @ingroup themeable
+ */
+#}
+<div{{ attributes.addClass('intranet-profile-positions') }}>
+  <h2 class="intranet-profile-positions__title">{{ title }}</h2>
+  <ul>
+    {% for position in positions %}
+      <li>
+        {{ position.title }}, <a href="{{ position.unit_url }}">{{ position.unit }}</a>
+        {%- if position.acting %} <span class="intranet-profile-positions__acting">{{ '(acting)'|t }}</span>{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</div>

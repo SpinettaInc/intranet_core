@@ -1,0 +1,27 @@
+{#
+/**
+ * @file
+ * Default theme implementation for the organization chart.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the list of top level units.
+ * - units: The top level units, each rendered with
+ *   intranet-directory-chart-unit.html.twig.
+ * - positions_hidden: TRUE when the organization has too many positions to
+ *   show them all here. Each unit's own page lists its positions.
+ *
+ * @ingroup themeable
+ */
+#}
+{% if units %}
+  {% if positions_hidden %}
+    <p class="intranet-chart__note">{{ 'Follow a unit to see its positions and who holds them.'|t }}</p>
+  {% endif %}
+  <ul{{ attributes.addClass('intranet-chart') }}>
+    {% for unit in units %}
+      <li>{{ unit }}</li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>{{ 'No organizational units have been added yet.'|t }}</p>
+{% endif %}

@@ -1,0 +1,48 @@
+intranet_core.unit_type.*:
+  type: config_entity
+  label: 'Unit type'
+  constraints:
+    FullyValidatable: ~
+    ImmutableProperties: [id]
+  mapping:
+    id:
+      type: machine_name
+      label: 'ID'
+      constraints:
+        # Unit types are bundles, and a bundle name has at most 32 characters.
+        Length:
+          max: 32
+    label:
+      type: required_label
+      label: 'Label'
+    description:
+      type: text
+      label: 'Description'
+      nullable: true
+      constraints:
+        NotBlank:
+          allowNull: true
+
+# An audience field never has a default value, see AudienceItemList. The
+# schema exists so that field configuration validates.
+field.value.intranet_audience:
+  type: mapping
+  label: 'Default audience rule'
+  mapping:
+    plugin_id:
+      type: string
+      label: 'Audience plugin'
+      constraints:
+        NotBlank: []
+        Length:
+          max: 64
+    target_id:
+      type: string
+      label: 'Target'
+      nullable: true
+      constraints:
+        Length:
+          max: 128
+    include_descendants:
+      type: boolean
+      label: 'Include units below'

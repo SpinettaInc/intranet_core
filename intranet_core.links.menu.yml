@@ -1,0 +1,42 @@
+intranet_core.admin:
+  title: 'Intranet'
+  description: 'Manage the organization and Intranet settings.'
+  route_name: intranet_core.admin
+  parent: system.admin
+  weight: 5
+entity.intranet_unit.collection:
+  title: 'Organizational units'
+  description: 'Departments, teams and other units, and how they nest.'
+  route_name: entity.intranet_unit.collection
+  parent: intranet_core.admin
+  weight: 0
+entity.intranet_position.collection:
+  title: 'Positions'
+  description: 'Posts in the organization and who they report to.'
+  route_name: entity.intranet_position.collection
+  parent: intranet_core.admin
+  weight: 1
+entity.intranet_assignment.collection:
+  title: 'Assignments'
+  description: 'Which person holds which position, and when.'
+  route_name: entity.intranet_assignment.collection
+  parent: intranet_core.admin
+  weight: 2
+entity.intranet_unit_type.collection:
+  title: 'Unit types'
+  description: 'Types of organizational unit and their fields.'
+  route_name: entity.intranet_unit_type.collection
+  parent: intranet_core.admin
+  weight: 10
+entity.intranet_position.settings:
+  title: 'Position fields'
+  description: 'Fields of positions and how they are shown.'
+  route_name: entity.intranet_position.settings
+  parent: intranet_core.admin
+  weight: 11
+entity.intranet_assignment.settings:
+  title: 'Assignment fields'
+  description: 'Fields of assignments and how they are shown.'
+  route_name: entity.intranet_assignment.settings
+  parent: intranet_core.admin
+  weight: 12

@@ -1,0 +1,17 @@
+{
+    "name": "drupal/intranet_core",
+    "type": "drupal-module",
+    "description": "Organization model and audience API for building an intranet with Drupal modules instead of a distribution.",
+    "homepage": "https://www.drupal.org/project/intranet_core",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "drupal/core": "^11.3"
+    },
+    "support": {
+        "issues": "https://www.drupal.org/project/issues/intranet_core",
+        "source": "https://git.drupalcode.org/project/intranet_core"
+    },
+    "conflict": {
+        "drush/drush": "<13"
+    }
+}

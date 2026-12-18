@@ -1,0 +1,54 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for Intranet Core.
+ */
+
+declare(strict_types=1);
+
+use Drupal\intranet_core\Hook\IntranetCoreHooks;
+
+/**
+ * Implements hook_schema().
+ */
+function intranet_core_schema(): array {
+  $schema['intranet_unit_hierarchy'] = [
+    'description' => 'Closure table of organizational units. Derived from the parent field of intranet_unit and safe to rebuild.',
+    'fields' => [
+      'ancestor' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'description' => 'The ancestor unit ID. Every unit is its own ancestor at depth 0.',
+      ],
+      'descendant' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'description' => 'The descendant unit ID.',
+      ],
+      'depth' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'Number of levels between ancestor and descendant.',
+      ],
+    ],
+    'primary key' => ['ancestor', 'descendant'],
+    'indexes' => [
+      'descendant' => ['descendant', 'depth'],
+    ],
+  ];
+  return $schema;
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function intranet_core_uninstall(bool $is_syncing): void {
+  // The date cron last saw. The hierarchy table and the entity tables are
+  // removed by Drupal.
+  \Drupal::state()->delete(IntranetCoreHooks::STATE_DATE);
+}

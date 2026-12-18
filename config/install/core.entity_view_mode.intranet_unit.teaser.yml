@@ -1,0 +1,10 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - intranet_core
+id: intranet_unit.teaser
+label: Teaser
+description: 'A short form of a unit, for lists and cards.'
+targetEntityType: intranet_unit
+cache: true

@@ -1,0 +1,20 @@
+entity.intranet_unit.add_page:
+  route_name: entity.intranet_unit.add_page
+  title: 'Add unit'
+  appears_on:
+    - entity.intranet_unit.collection
+entity.intranet_position.add_form:
+  route_name: entity.intranet_position.add_form
+  title: 'Add position'
+  appears_on:
+    - entity.intranet_position.collection
+entity.intranet_assignment.add_form:
+  route_name: entity.intranet_assignment.add_form
+  title: 'Add assignment'
+  appears_on:
+    - entity.intranet_assignment.collection
+entity.intranet_unit_type.add_form:
+  route_name: entity.intranet_unit_type.add_form
+  title: 'Add unit type'
+  appears_on:
+    - entity.intranet_unit_type.collection

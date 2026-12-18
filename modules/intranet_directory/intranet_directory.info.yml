@@ -1,0 +1,7 @@
+name: Intranet Directory
+type: module
+description: 'Organization chart and the positions a person holds on their profile.'
+core_version_requirement: ^11.3
+package: Intranet
+dependencies:
+  - intranet_core:intranet_core

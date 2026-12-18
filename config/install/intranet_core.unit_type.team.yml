@@ -1,0 +1,6 @@
+langcode: en
+status: true
+dependencies: {  }
+id: team
+label: Team
+description: 'A team inside a department.'

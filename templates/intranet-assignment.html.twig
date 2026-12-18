@@ -1,0 +1,45 @@
+{#
+/**
+ * @file
+ * Default theme implementation for an assignment.
+ *
+ * The module adds no styling. Override this template, or one of the more
+ * specific suggestions, to map the entity onto the components of a theme or
+ * design system.
+ *
+ * Available variables:
+ * - entity: The entity, with limited access to its methods.
+ * - content: The fields as configured under "Manage display". Use
+ *   {{ content }} to print them all, or print a subset such as
+ *   {{ content.field_example }} and {{ content|without('field_example') }}.
+ * - label: The label of the entity.
+ * - url: The address of its own page, or NULL when it has none.
+ * - view_mode: The view mode, for example "full" or "teaser".
+ * - bundle: The bundle. Units have types; the others have one bundle.
+ * - active: FALSE when this entity itself has been made inactive. It does
+ *   not look at the units above it or at dates.
+ * - attributes: HTML attributes for the wrapper.
+ * - title_prefix, title_suffix: Output of modules such as Contextual Links.
+ *
+ * Template suggestions, least specific first:
+ * - intranet-assignment--VIEW-MODE.html.twig
+ * - intranet-assignment--ID.html.twig
+ * - intranet-assignment--ID--VIEW-MODE.html.twig
+ *
+ * @see \Drupal\intranet_core\Hook\IntranetCoreHooks::preprocessEntity()
+ *
+ * @ingroup themeable
+ */
+#}
+{%
+  set classes = [
+    'intranet-assignment',
+    'intranet-assignment--' ~ view_mode|clean_class,
+    not active ? 'intranet-assignment--inactive',
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+  {{ content }}
+</div>

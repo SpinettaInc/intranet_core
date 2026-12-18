@@ -1,0 +1,30 @@
+{#
+/**
+ * @file
+ * Default theme implementation for one unit in the organization chart.
+ *
+ * A unit holds two lists, its positions and the units below it. Both carry a
+ * label so that they can be told apart without seeing the page.
+ *
+ * Available variables:
+ * - attributes: HTML attributes for the wrapper.
+ * - name: The name of the unit.
+ * - link: A link to the unit.
+ * - positions: The positions in the unit, rendered with
+ *   intranet-directory-positions.html.twig. Empty when there are none.
+ * - children: The units below this one, each rendered with this template.
+ *
+ * @ingroup themeable
+ */
+#}
+<div{{ attributes.addClass('intranet-chart__unit') }}>
+  <div class="intranet-chart__unit-name">{{ link }}</div>
+  {{ positions }}
+  {% if children %}
+    <ul class="intranet-chart__units" aria-label="{{ 'Units in @unit'|t({'@unit': name}) }}">
+      {% for child in children %}
+        <li>{{ child }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</div>

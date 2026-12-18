@@ -1,0 +1,25 @@
+intranet_core.admin:
+  path: '/admin/intranet'
+  defaults:
+    _controller: '\Drupal\system\Controller\SystemController::systemAdminMenuBlockPage'
+    _title: 'Intranet'
+  requirements:
+    _permission: 'administer intranet organization+administer intranet'
+
+entity.intranet_position.settings:
+  path: '/admin/intranet/positions/settings'
+  defaults:
+    _controller: '\Drupal\intranet_core\Controller\SettingsController::page'
+    _title: 'Position settings'
+    entity_type_id: intranet_position
+  requirements:
+    _permission: 'administer intranet'
+
+entity.intranet_assignment.settings:
+  path: '/admin/intranet/assignments/settings'
+  defaults:
+    _controller: '\Drupal\intranet_core\Controller\SettingsController::page'
+    _title: 'Assignment settings'
+    entity_type_id: intranet_assignment
+  requirements:
+    _permission: 'administer intranet'

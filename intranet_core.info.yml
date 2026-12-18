@@ -1,0 +1,9 @@
+name: Intranet Core
+type: module
+description: 'Organization model (units, positions, assignments) and the audience API used by the Intranet modules.'
+core_version_requirement: ^11.3
+package: Intranet
+configure: intranet_core.admin
+dependencies:
+  - drupal:user
+  - drupal:datetime

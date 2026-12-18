@@ -1,0 +1,31 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  logger.channel.intranet_core:
+    parent: logger.channel_base
+    arguments: ['intranet_core']
+
+  # The API for other modules. Type hint the interfaces.
+  Drupal\intranet_core\UnitHierarchy: ~
+  Drupal\intranet_core\UnitHierarchyInterface: '@Drupal\intranet_core\UnitHierarchy'
+  Drupal\intranet_core\OrganizationManager: ~
+  Drupal\intranet_core\OrganizationManagerInterface: '@Drupal\intranet_core\OrganizationManager'
+  Drupal\intranet_core\AudienceResolver: ~
+  Drupal\intranet_core\AudienceResolverInterface: '@Drupal\intranet_core\AudienceResolver'
+
+  plugin.manager.intranet_audience:
+    class: Drupal\intranet_core\AudienceManager
+    parent: default_plugin_manager
+  Drupal\intranet_core\AudienceManager: '@plugin.manager.intranet_audience'
+
+  # Internal: how the organization is stored and what counts as in force.
+  Drupal\intranet_core\OrganizationCalendar: ~
+  Drupal\intranet_core\OrganizationTranslation: ~
+  Drupal\intranet_core\OrganizationQuery: ~
+
+  cache_context.intranet_date:
+    class: Drupal\intranet_core\Cache\Context\OrganizationDateCacheContext
+    tags:
+      - { name: cache.context }
