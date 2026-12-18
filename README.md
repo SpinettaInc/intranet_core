@@ -149,3 +149,7 @@ enforces it is installed. See `docs/features.md` for the planned modules.
 ## Maintainers
 
 - Eleo Basili ([eleonel](https://www.drupal.org/u/eleonel))
+
+## License
+
+GPL-2.0-or-later, the same as Drupal. See `LICENSE.txt`.
